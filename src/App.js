@@ -1,23 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import "./App.css";
+import QuestionList from "./components/QuestionList";
+import NewQuestionForm from "./components/NewQuestionForm";
 
 function App() {
+  const [questions, setQuestions] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:4000/questions")
+      .then((res) => res.json())
+      .then((data) => setQuestions(data))
+      .catch((err) => console.error("Error fetching data:", err));
+  }, []);
+
+  function handleAddQuestion(newQuestion) {
+    setQuestions([...questions, newQuestion]);
+  }
+
+  function handleDeleteQuestion(id) {
+    setQuestions(questions.filter((q) => q.id !== id));
+  }
+
+  function handleUpdateQuestion(updatedQuestion) {
+    const updatedList = questions.map((q) =>
+      q.id === updatedQuestion.id ? updatedQuestion : q
+    );
+    setQuestions(updatedList);
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>A Fun Facts Quiz </h1>
+      <NewQuestionForm onAddQuestion={handleAddQuestion} />
+      <QuestionList
+        questions={questions}
+        onDelete={handleDeleteQuestion}
+        onUpdate={handleUpdateQuestion}
+      />
     </div>
   );
 }

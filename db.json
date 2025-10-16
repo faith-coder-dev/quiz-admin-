@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Did you know that honey never spoils?",
+      "options": [
+        "Yes",
+        "No",
+        "Maybe",
+        "Not sure"
+      ],
+      "answer": "Yes"
+    },
+    {
+      "id": 2,
+      "question": "Which planet is known as the Morning Star?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "answer": "Venus"
+    },
+    {
+      "id": 3,
+      "question": "Did you know your brain generates enough electricity to power a small light bulb?",
+      "options": [
+        "Yes!",
+        "No way!",
+        "Sometimes",
+        "Depends on the person"
+      ],
+      "answer": "Yes!"
+    },
+    {
+      "id": 4,
+      "question": "What is the only food that never goes bad?",
+      "options": [
+        "Rice",
+        "Honey",
+        "Salt",
+        "Sugar"
+      ],
+      "answer": "Honey"
+    },
+    {
+      "id": 5,
+      "question": "Which ocean is the largest?",
+      "options": [
+        "Indian",
+        "Pacific",
+        "Atlantic",
+        "Arctic"
+      ],
+      "answer": "Pacific"
+    },
+    {
+      "question": "did you know that when ice melts it turns into water",
+      "options": [
+        "yes",
+        "no",
+        "maybe ",
+        "not sure"
+      ],
+      "answer": "yes",
+      "id": 6
+    }
+  ]
+}
